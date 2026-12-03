@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="AÇAI D&T.jpeg" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <title>Açaí D&T</title>
+</head>
+<body>
+
+    <div class="conteudo-central">
+        <!-- CABEÇALHO -->
+        <h1 style="text-align: center; margin-top: 10px; font-size: 2.2em; color: #ffffff;">Seja bem-vindo ao nosso Açaí!</h1>
+        <hr style="border: 1px solid #4a004a; width: 70%; margin: 20px auto;">
+        <p style="text-align: center; font-size: 1.15em; color: #f0e0f0;"><strong>O açaí mais cremoso e geladinho da região, montado do seu jeito.</strong></p>
+        
+        <!-- BANNER CENTRALIZADO -->
+        <div style="text-align: center; margin: 35px 0;">
+            <img src="fundo esquerdo.jpg" alt="Açaí D&T" style="width: 100%; max-width: 420px; border-radius: 15px; box-shadow: 0px 8px 20px rgba(0,0,0,0.6); border: 2px solid #ffcc00;">
+        </div>
+        
+        <!-- CARDÁPIO GOURMET -->
+        <div style="max-width: 600px; margin: 0 auto;">
+            <h2 style="color: #ffcc00; border-bottom: 2px solid #4a004a; padding-bottom: 8px; margin-top: 30px;">🍇 Nosso Cardápio Gourmet:</h2>
+            <ul style="padding-left: 20px; font-size: 1.1em; list-style-type: '💜 ';">
+                <li style="margin-bottom: 18px;"><strong>Tradicional:</strong> O sabor clássico do açaí com a cremosidade que você ama. <br><span style="color: #00ff00; font-weight: bold; font-size: 1.05em;">R$ 25,00 cada</span></li>
+                <li style="margin-bottom: 18px;"><strong>Mousse de Morango:</strong> A combinação perfeita do açaí com mousse cremosa de morango. <br><span style="color: #00ff00; font-weight: bold; font-size: 1.05em;">R$ 25,00 cada</span></li>
+                <li style="margin-bottom: 18px;"><strong>Mousse de Maracujá:</strong> A refrescância do maracujá com a cremosidade do açaí. <br><span style="color: #00ff00; font-weight: bold; font-size: 1.05em;">R$ 25,00 cada</span></li>
+                <li style="margin-bottom: 18px;"><strong>Nutella:</strong> Açaí com o sabor inconfundível de muita Nutella®. <br><span style="color: #00ff00; font-weight: bold; font-size: 1.05em;">R$ 25,00 cada</span></li>
+            </ul>
+
+            <br>
+            <!-- COMO PEDIR  -->
+            <h2 style="color: #ffcc00; border-bottom: 2px solid #4a004a; padding-bottom: 8px; margin-top: 20px;">📝 Como pedir:</h2>
+            <ol style="padding-left: 20px; font-size: 1.1em; line-height: 1.8; margin-bottom: 30px;">
+                <li>Escolha o seu sabor favorito do cardápio gourmet acima.</li>
+                <li>Preencha os campos abaixo com os seus dados de entrega.</li>
+                <li>Clique no botão verde e envie a mensagem pré-formatada no WhatsApp!</li>
+            </ol>
+
+            <!-- FORMULÁRIO DO PEDIDO  -->
+            <h2 style="color: #ffcc00; border-bottom: 2px solid #4a004a; padding-bottom: 8px; margin-bottom: 20px;">🛒 Monte seu Pedido:</h2>
+            
+            <div id="containerPedido">
+                <div class="campo-grupo">
+                    <label for="nome">Seu Nome:</label>
+                    <input type="text" id="nome" placeholder="Digite seu nome completo">
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="quantidade">Quantidade:</label>
+                    <input type="number" id="quantidade" min="1" value="1" oninput="atualizarSabores()" onchange="atualizarSabores()">
+                </div>
+
+                <div id="containerSabores">
+                    <div class="campo-grupo">
+                        <label for="sabor1">Escolha o Sabor:</label>
+                        <select id="sabor1" class="select-sabor">
+                            <option value="" disabled selected>Selecione uma opção</option>
+                            <option value="Tradicional">Tradicional - R$ 25,00</option>
+                            <option value="Mousse de Morango">Mousse de Morango - R$ 25,00</option>
+                            <option value="Mousse de Maracujá">Mousse de Maracujá - R$ 25,00</option>
+                            <option value="Nutella">Nutella - R$ 25,00</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="endereco">Endereço de Entrega:</label>
+                    <textarea id="endereco" rows="3" placeholder="Rua, número, bairro e pontos de referência"></textarea>
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="pagamento">Forma de Pagamento:</label>
+                    <select id="pagamento">
+                        <option value="" disabled selected>Como deseja pagar?</option>
+                        <option value="Pix">Pix</option>
+                        <option value="Cartão de Crédito">Cartão de Crédito</option>
+                        <option value="Cartão de Débito">Cartão de Débito</option>
+                        <option value="Dinheiro">Dinheiro</option>
+                    </select>
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="observacoes">Observações (Opcional):</label>
+                    <input type="text" id="observacoes" placeholder="Ex: sem tal ingrediente, troco para...">
+                </div>
+                <div style="text-align: center; margin-top: 30px; margin-bottom: 30px;">
+                    <!-- O botão -->
+                    <a id="btnEnviarWhatsApp" href="https://wa.me/5561985021682/" target="_blank" class="btn-enviar" onclick="return prepararMensagem()">
+                        📱 Enviar Pedido via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <hr style="border: 1px solid #4a004a; width: 100%; margin: 0 auto;">
+        <!-- RODAPÉ ORIGINAL -->
+        <div style="text-align: center; margin-top: 35px; font-size: 1em; color: #d0b0d0; line-height: 1.8;">
+            <p>⏰ <strong>Horário de Funcionamento:</strong><br>Todos os dias das 14h às 22h</p>
+            <p>💳 <strong>Formas de pagamento:</strong><br>Pix, Cartão de Crédito e Débito</p>
+            <p>📍 Atendemos Brasília e Região</p>
+        </div>
+    </div>
+
+    <!-- SISTEMA DE PREPARAÇÃO  -->
+    <script>
+        function atualizarSabores() {
+            var q = parseInt(document.getElementById('quantidade').value) || 1;
+            if (q < 1) q = 1;
+            
+            var container = document.getElementById('containerSabores');
+            var saboresAtuais = [];
+            var selectsAntigos = container.querySelectorAll('.select-sabor');
+            
+            for (var j = 0; j < selectsAntigos.length; j++) {
+                saboresAtuais.push(selectsAntigos[j].value);
+            }
+
+            container.innerHTML = "";
+
+            for (var i = 1; i <= q; i++) {
+                var titulo = (q === 1) ? "Escolha o Sabor:" : "Escolha o Sabor " + i + ":";
+                var valorSalvo = saboresAtuais[i - 1] || "";
+
+                container.innerHTML += `
+                    <div class="campo-grupo">
+                        <label for="sabor${i}">${titulo}</label>
+                        <select id="sabor${i}" class="select-sabor">
+                            <option value="" disabled ${valorSalvo === "" ? "selected" : ""}>Selecione uma opção</option>
+                            <option value="Tradicional" ${valorSalvo === "Tradicional" ? "selected" : ""}>Tradicional - R$ 25,00</option>
+                            <option value="Mousse de Morango" ${valorSalvo === "Mousse de Morango" ? "selected" : ""}>Mousse de Morango - R$ 25,00</option>
+                            <option value="Mousse de Maracujá" ${valorSalvo === "Mousse de Maracujá" ? "selected" : ""}>Mousse de Maracujá - R$ 25,00</option>
+                            <option value="Nutella" ${valorSalvo === "Nutella" ? "selected" : ""}>Nutella - R$ 25,00</option>
+                        </select>
+                    </div>
+                `;
+            }
+        }
+
+        function prepararMensagem() {
+            var num = "5561985021682";
+            var n = document.getElementById('nome').value.trim();
+            var q = parseInt(document.getElementById('quantidade').value) || 1;
+            var e = document.getElementById('endereco').value.trim();
+            var p = document.getElementById('pagamento').value;
+            var o = document.getElementById('observacoes').value.trim() || "Nenhuma";
+
+            var selects = document.querySelectorAll('.select-sabor');
+            var listaSabores = [];
+            var faltouSabor = false;
+
+            for (var i = 0; i < selects.length; i++) {
+                if (!selects[i].value) {
+                    faltouSabor = true;
+                    break;
+                }
+                if (selects.length === 1) {
+                    listaSabores.push(selects[i].value);
+                } else {
+                    listaSabores.push((i + 1) + "º " + selects[i].value);
+                }
+            }
+    
+            if (!n || faltouSabor || !e || !p) {
+                alert("Por favor, preencha seu nome, todos os sabores, endereço e forma de pagamento!");
+                return false;
+            }
+    
+            var tot = q * 25;
+            var textoSabores = listaSabores.join(" | ");
+            var labelSabor = (q === 1) ? "Sabor" : "Sabores";
+
+            var msg = `*Novo Pedido - Açaí D&T*
+
+`;
+            msg += `> *Cliente:* ${n}
+`;
+            msg += `> *Quantidade:* ${q}
+`;
+            msg += `> *${labelSabor}:* ${textoSabores}
+`;
+            msg += `> *Valor Total:* R$ ${tot},00
+`;
+            msg += `> *Endereço:* ${e}
+`;
+            msg += `> *Pagamento:* ${p}
+`;
+            msg += `> *Obs:* ${o}`;
+    
+            document.getElementById('btnEnviarWhatsApp').href = "https://wa.me/" + num + "?text=" + encodeURIComponent(msg);
+            return true;
+        }
+    </script>
+</body>
+</html>

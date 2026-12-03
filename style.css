@@ -1,0 +1,124 @@
+/* =========================================================
+   RESET GERAL (Limpa margens padrão de todos os elementos)
+   ========================================================= */
+   * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================================================
+   FUNDO DA PÁGINA (Imagem de fundo fixa e cor base do texto)
+   ========================================================= */
+body {
+    background-image: url('fundo.jpg');
+    background-position: 3% top, right top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    color: white;
+    font-family: sans-serif;
+    overflow-x: hidden;
+}
+
+/* =========================================================
+    CARTÃO CENTRAL PRINCIPAL (Caixa roxa que segura o site)
+   ========================================================= */
+.conteudo-central {
+    max-width: 750px;
+    margin: 40px auto;
+    background-color: rgba(43, 0, 43, 0.96); 
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0px 15px 35px rgba(0,0,0,0.8);
+    border: 1px solid #4a004a;
+}
+
+/* =========================================================
+    CAMPOS DO FORMULÁRIO (Nome, Quantidade, Sabores, Endereço)
+   ========================================================= */
+.campo-grupo {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+/* 
+ Rótulos em amarelo acima de cada campo */
+.campo-grupo label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #ffcc00;
+}
+
+/* Caixas de texto, seleção e área de endereço */
+.campo-grupo input,
+.campo-grupo select,
+.campo-grupo textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #4a004a;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1em;
+}
+
+/* Destaque dourado quando o cliente clica para digitar */
+.campo-grupo input:focus,
+.campo-grupo select:focus,
+.campo-grupo textarea:focus {
+    outline: none;
+    border-color: #ffcc00;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Fundo roxo escuro */
+.campo-grupo select option {
+    background-color: #2b002b;
+    color: white;
+}
+
+/* =========================================================
+   5. BOTÃO DE ENVIO WHATSAPP Verde 
+   ========================================================= */
+.btn-enviar {
+    background-color: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 18px 30px; 
+    font-weight: bold;
+    font-size: 1.15em;
+    border-radius: 30px;
+    display: inline-block; 
+    box-shadow: 0px 5px 15px rgba(37,211,102,0.4);
+    text-transform: uppercase; 
+    letter-spacing: 0.5px;
+    width: 100%;
+    max-width: 420px;
+    margin-top: 15px;
+    cursor: pointer;
+    border: none;
+    text-align: center;
+}
+
+/* Escurece o botão ao passar o mouse */
+.btn-enviar:hover {
+    background-color: #20ba5a;
+}
+
+/* =========================================================
+    (Adapta o layout para celulares)
+   ========================================================= */
+@media (max-width: 1200px) {
+    body {
+        background-image: none;
+        background-color: #2b002b;
+    }
+    .conteudo-central {
+        margin: 0;
+        border-radius: 0;
+        padding: 20px 15px;
+        border: none;
+    }
+}
